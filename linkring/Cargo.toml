@@ -1,0 +1,14 @@
+[package]
+authors = ["renesat <self@renesat.me>"]
+edition = "2024"
+name = "linkring"
+description = "Async library for Linkding REST API"
+version = "0.1.0"
+
+[dependencies]
+anyhow = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+reqwest = { version = "0.12", features = ["json"]}
+serde = { version = "1", features = ["derive", "rc"] }
+thiserror = "2"
+url = { version = "2", features = ["serde"] }
