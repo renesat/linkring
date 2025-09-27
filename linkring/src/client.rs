@@ -23,6 +23,13 @@ impl LinkdingClient {
         }
     }
 
+    pub async fn bookmark_check(&self, url: Url) -> Result<BookmarkCheck> {
+        let req = self
+            ._request_builder(reqwest::Method::GET, &format!("api/bookmarks/check/"))?
+            .query(&[("url", url.as_str())]);
+        self._send_request_with_json_output(req).await
+    }
+
     pub async fn all_bookmarks(&self, params: BookmarksRequest) -> Result<Vec<Bookmark>> {
         self._load_all(params, |p| async { self.bookmarks(p).await })
             .await

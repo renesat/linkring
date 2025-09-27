@@ -73,6 +73,21 @@ pub struct BookmarksResponse {
     pub results: Vec<Bookmark>,
 }
 
+#[derive(Clone, Debug, Deserialize)]
+pub struct UrlMetadata {
+    #[serde(deserialize_with = "empty_str")]
+    pub title: Option<String>,
+    #[serde(deserialize_with = "empty_str")]
+    pub description: Option<String>,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct BookmarkCheck {
+    pub bookmark: Bookmark,
+    pub metadata: UrlMetadata,
+    pub auto_tags: Vec<String>,
+}
+
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct Bookmark {
     pub id: u64,
