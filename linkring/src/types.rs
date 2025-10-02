@@ -73,7 +73,7 @@ pub struct BookmarksResponse {
     pub results: Vec<Bookmark>,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, PartialEq)]
 pub struct UrlMetadata {
     #[serde(deserialize_with = "empty_str")]
     pub title: Option<String>,
@@ -81,14 +81,14 @@ pub struct UrlMetadata {
     pub description: Option<String>,
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, PartialEq)]
 pub struct BookmarkCheck {
-    pub bookmark: Bookmark,
+    pub bookmark: Option<Bookmark>,
     pub metadata: UrlMetadata,
     pub auto_tags: Vec<String>,
 }
 
-#[derive(Clone, Debug, Deserialize, Serialize)]
+#[derive(Clone, Debug, Deserialize, Serialize, PartialEq)]
 pub struct Bookmark {
     pub id: u64,
     pub url: Url,
@@ -154,21 +154,26 @@ fn empty_str<'de, D>(deserializer: D) -> Result<Option<String>, D::Error>
 where
     D: Deserializer<'de>,
 {
-    let s: String = Deserialize::deserialize(deserializer)?;
-    if s.is_empty() { Ok(None) } else { Ok(Some(s)) }
+    let s: Option<String> = Deserialize::deserialize(deserializer)?;
+    Ok(s.and_then(|s| if s.is_empty() { None } else { Some(s) }))
 }
 
 fn empty_url<'de, D>(deserializer: D) -> Result<Option<Url>, D::Error>
 where
     D: Deserializer<'de>,
 {
-    let s: &str = Deserialize::deserialize(deserializer)?;
-    if s.is_empty() {
-        Ok(None)
-    } else {
-        let url = Url::parse(s).map_err(D::Error::custom)?;
-        Ok(Some(url))
-    }
+    let s: Option<&str> = Deserialize::deserialize(deserializer)?;
+    Ok(match s {
+        Some(s) => {
+            if s.is_empty() {
+                None
+            } else {
+                let url = Url::parse(s).map_err(D::Error::custom)?;
+                Some(url)
+            }
+        }
+        None => None,
+    })
 }
 
 pub trait IterableRequest {

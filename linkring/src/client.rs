@@ -25,7 +25,7 @@ impl LinkdingClient {
 
     pub async fn bookmark_check(&self, url: Url) -> Result<BookmarkCheck> {
         let req = self
-            ._request_builder(reqwest::Method::GET, &format!("api/bookmarks/check/"))?
+            ._request_builder(reqwest::Method::GET, "api/bookmarks/check/")?
             .query(&[("url", url.as_str())]);
         self._send_request_with_json_output(req).await
     }
