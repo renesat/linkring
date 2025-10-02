@@ -1,0 +1,42 @@
+---
+name: "Check"
+on:  # yamllint disable-line rule:truthy
+  push:
+    branches: [main]
+  pull_request:
+permissions: {}
+jobs:
+  build-linkring:
+    runs-on: ubuntu-latest
+    name: Build linkring
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Install Nix
+        uses: cachix/install-nix-action@9280e7aca88deada44c930f1e2c78e21c3ae3edd # v31.7.0
+      - name: Build
+        run: nix build .#linkring
+  build-linkring-cli:
+    runs-on: ubuntu-latest
+    name: Build linkring-cli
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Install Nix
+        uses: cachix/install-nix-action@9280e7aca88deada44c930f1e2c78e21c3ae3edd # v31.7.0
+      - name: Build
+        run: nix build .#linkring-cli
+  check:
+    runs-on: ubuntu-latest
+    needs: [ build-linkring, build-linkring-cli ]
+    name: Check on x86_64-linux
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Install Nix
+        uses: cachix/install-nix-action@9280e7aca88deada44c930f1e2c78e21c3ae3edd # v31.7.0
+      - name: Check flake and pre-commit
+        run: nix flake check -v -L --all-systems

@@ -59,6 +59,7 @@ in {
             "linkring-cli"
           ];
         };
+        zizmor.enable = true;
       };
       settings = {
         rust = {
