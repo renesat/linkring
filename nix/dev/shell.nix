@@ -9,9 +9,16 @@ in {
     ...
   }: {
     devshells.default = {
-      packages = [
-        toolchain.${system}
-      ];
+      packages =
+        [
+          toolchain.${system}
+          pkgs.openssl
+        ]
+        ++ lib.optionals pkgs.stdenv.isDarwin (
+          with pkgs.darwin.apple_sdk.frameworks; [
+            IOKit
+          ]
+        );
 
       commands = [
         {
@@ -66,6 +73,10 @@ in {
         {
           name = "OPENSSL_DIR";
           value = "${lib.getDev pkgs.openssl}";
+        }
+        {
+          name = "LD_LIBRARY_PATH";
+          value = lib.makeLibraryPath [pkgs.openssl];
         }
       ];
     };

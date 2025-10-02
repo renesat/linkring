@@ -11,6 +11,7 @@
         "rust-src"
         "rustc"
         "rustfmt"
+        "rust-analyzer"
       ];
     })
     config.systems);
