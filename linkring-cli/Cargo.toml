@@ -1,0 +1,19 @@
+[package]
+authors = ["renesat <self@renesat.me>"]
+edition = "2024"
+name = "linkring-cli"
+description = "Cli interface for Linkding REST API"
+version = "0.1.0"
+
+[dependencies]
+linkring = { path = "../linkring" }
+clap = { version = "4.0", features = ["env", "derive"] }
+clap_complete = "4.0"
+url = { version = "2", features = ["serde"] }
+anyhow = "1.0"
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0" }
+colored_json = "5.0.0"
+crossterm = "0.29"
+iocraft = "0.7"
