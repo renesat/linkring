@@ -33,9 +33,17 @@
         cargoExtraArgs = "-p linkring-cli";
       }
     );
+
+    linkring = craneLib.buildPackage (
+      individualCrateArgs
+      // {
+        inherit (craneLib.crateNameFromCargoToml {cargoToml = ../linkring-cli/Cargo.toml;}) version pname;
+        cargoExtraArgs = "-p linkring";
+      }
+    );
   in {
     packages = {
-      inherit linkring-cli;
+      inherit linkring-cli linkring;
     };
     # packages.defult = craneLib.buildPackage {
     #   src = ./.;
