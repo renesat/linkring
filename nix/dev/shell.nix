@@ -14,11 +14,7 @@ in {
           toolchain.${system}
           pkgs.openssl
         ]
-        ++ lib.optionals pkgs.stdenv.isDarwin (
-          with pkgs.darwin.apple_sdk.frameworks; [
-            IOKit
-          ]
-        );
+        ++ lib.optionals pkgs.stdenv.isDarwin [pkgs.apple-sdk_15];
 
       commands = [
         {
